@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Results</h2>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Composite Match</h5>
+        <p class="display-6">{{ score.score }}%</p>
+        <p class="text-muted">TF‑IDF: {{ score.tfidf }}% · Keyword Boost: {{ score.boost }}%</p>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h6>Skills Matched</h6>
+        <ul>{% for s in skills.matched %}<li>{{ s }}</li>{% else %}<li>No matches detected</li>{% endfor %}</ul>
+        <h6>Missing on Resume</h6>
+        <ul>{% for s in skills.missing_on_resume %}<li>{{ s }}</li>{% else %}<li>None</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Tailored Bullets</h5>
+        <ul>
+          {% for b in bullets %}<li>{{ b }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Cover Letter Draft</h5>
+        <pre class="prewrap">{{ cover_letter }}</pre>
+        <a class="btn btn-outline-secondary" href="/cover-letter/{{ app_id }}">Open in Editor</a>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Autofill Hints</h5>
+        <pre class="prewrap">{{ autofill_json }}</pre>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="mt-3">
+  <a class="btn btn-success" href="/tracker">Go to Tracker</a>
+</div>
+{% endblock %}

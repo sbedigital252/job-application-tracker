@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Analyze a Job Post vs. Your Resume</h2>
+<form class="row g-3" action="/analyze" method="post" enctype="multipart/form-data">
+  <div class="col-md-6">
+    <label class="form-label">Upload Resume (PDF/DOCX/TXT)</label>
+    <input class="form-control" type="file" name="resume" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Job Description (paste)</label>
+    <textarea class="form-control" name="job_text" rows="8" placeholder="Paste the job description here" required></textarea>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Company</label>
+    <input class="form-control" type="text" name="company" placeholder="Acme Inc" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Role</label>
+    <input class="form-control" type="text" name="role" placeholder="Editorial Assistant" required>
+  </div>
+  <div class="col-12">
+    <label class="form-label">Source URL (optional)</label>
+    <input class="form-control" type="url" name="source_url" placeholder="https://...">
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Analyze</button>
+  </div>
+</form>
+{% endblock %}

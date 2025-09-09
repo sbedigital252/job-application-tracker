@@ -1,0 +1,31 @@
+{# Renders a single application row. Expects a Jinja row var named "a". #}
+<tr id="row-{{ a.id }}">
+  <td>
+    {% if a.source_url %}
+      <a href="{{ a.source_url }}" target="_blank" rel="noopener">{{ a.company }}</a>
+    {% else %}
+      {{ a.company }}
+    {% endif %}
+  </td>
+  <td>{{ a.role }}</td>
+  <td>
+    <form
+      hx-post="/tracker/status/{{ a.id }}"
+      hx-target="#row-{{ a.id }}"
+      hx-swap="outerHTML"
+    >
+      <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+        {% for s in ['Interested','Applied','Interview','Offer','Rejected'] %}
+          <option value="{{ s }}" {% if a.status==s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </td>
+  <td>{{ a.date_applied or '' }}</td>
+  <td>{{ a.next_action_date or '' }}</td>
+  <td class="text-nowrap">
+    <a class="btn btn-sm btn-outline-secondary" href="/analyze-existing/{{ a.id }}">Analyze</a>
+    <a class="btn btn-sm btn-outline-secondary" href="/cover-letter/{{ a.id }}">Cover Letter</a>
+    <a class="btn btn-sm btn-outline-danger" href="/tracker/delete/{{ a.id }}">Delete</a>
+  </td>
+</tr>

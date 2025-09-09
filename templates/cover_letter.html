@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cover Letter Editor</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Letter</label>
+    <textarea name="letter" class="form-control" rows="20">{{ cover_letter }}</textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a class="btn btn-outline-secondary" href="/tracker">Back to Tracker</a>
+</form>
+{% endblock %}
